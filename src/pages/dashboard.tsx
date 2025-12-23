@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Header from "../components/common/Header";
 import TabsComponent from "../components/dashboard/Tabs";
-import Search from "../components/dashboard/Search";
+
 import PaginationComponent from "../components/dashboard/Pagination";
 import Loader from "../components/common/Loader";
 import BackToTop from "../components/common/BackToTop";
@@ -47,13 +47,12 @@ function DashboardPage() {
   };
   return (
     <>
-      <Header />
+      <Header search={search} onSearchChange={onSearchChange} />
       <BackToTop />
       {isLoading ? (
         <Loader />
       ) : (
         <div>
-          <Search search={search} onSearchChange={onSearchChange} />
           <TabsComponent
             coins={search ? filteredCoins : paginatedcoins}
             setSearch={setSearch}

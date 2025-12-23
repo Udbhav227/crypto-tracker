@@ -6,11 +6,7 @@ import { Link } from "react-router-dom";
 import ShareButton from "../common/ShareButton";
 import styled from "@emotion/styled";
 
-// Components
-const MainComponentWrapper = styled.div`
-  /* No specific styles returned for .mainComponent in previous file view, usually empty or used for referencing? */
-  /* Re-checking CSS file view... no .mainComponent rule found in lines 1-119 shown. */
-`;
+const MainComponentWrapper = styled.div``;
 
 const FlexInfo = styled.div`
   display: flex;
@@ -67,16 +63,14 @@ const RightComponent = styled.div`
 `;
 
 const TrackCryptoHeading = styled(motion.h1)`
-  font-size: 6.5rem;
+  font-size: 6rem;
   margin: 0;
   color: var(--white);
-  -webkit-text-stroke-width: 3px;
-  -webkit-text-stroke-color: var(--white);
+  font-weight: 700;
 
   &:hover {
-    color: var(--black);
-    -webkit-text-stroke-color: var(--white);
-    transition: all 0.5s;
+    color: var(--primary);
+    transition: all 0.3s;
   }
 
   @media only screen and (max-width: 1290px) {
@@ -92,15 +86,16 @@ const TrackCryptoHeading = styled(motion.h1)`
   }
 
   @media only screen and (max-width: 900px) {
-    font-weight: 500;
+    font-weight: 600;
     text-align: center;
   }
 `;
 
 const RealTimeHeading = styled(motion.h1)`
-  font-size: 6.5rem;
+  font-size: 6rem;
   margin: 0;
   color: var(--primary);
+  font-weight: 700;
 
   @media only screen and (max-width: 1290px) {
     font-size: 5rem;
@@ -148,31 +143,31 @@ function MainComponent() {
       <FlexInfo>
         <LeftComponent>
           <TrackCryptoHeading
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
           >
             Track Crypto
           </TrackCryptoHeading>
           <RealTimeHeading
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
+            transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
           >
             Real Time.
           </RealTimeHeading>
           <InfoText
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.75 }}
+            transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
           >
             Track crypto through a public api in real time. Visit the dashboard
             to do so!
           </InfoText>
           <BtnFlex
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 1 }}
+            transition={{ duration: 0.8, delay: 0.9, ease: "easeOut" }}
           >
             <Link to="/dashboard">
               <Button
@@ -191,13 +186,14 @@ function MainComponent() {
         <RightComponent>
           <MotionImg
             src={phone}
-            initial={{ y: -15 }}
-            animate={{ y: 15 }}
+            initial={{ y: -10 }}
+            animate={{ y: 10 }}
             transition={{
-              type: "smooth",
+              type: "tween",
               repeatType: "mirror",
-              duration: 2,
+              duration: 3,
               repeat: Infinity,
+              ease: "easeInOut",
             }}
           />
         </RightComponent>

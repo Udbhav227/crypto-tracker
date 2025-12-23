@@ -1,47 +1,88 @@
 import React, { useState } from "react";
+
 import Tab from "@mui/material/Tab";
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
-import { ThemeProvider, createTheme } from "@mui/material";
 import Grid from "./Grid";
 import List from "./List";
-import Button from "../common/Button";
 import styled from "@emotion/styled";
+import Button from "../common/Button";
 
 interface TabsComponentProps {
   coins: any[];
   isWatchlistPage?: boolean;
-  setSearch: (value: string) => void;
+  setSearch?: (search: string) => void;
 }
+
+const TabsWrapper = styled.div`
+  width: 100%;
+  margin-top: 2rem;
+`;
+
+const StyledTabList = styled(TabList)`
+  color: var(--white) !important;
+
+  & .MuiTabs-indicator {
+    background-color: var(--primary) !important;
+    height: 3px;
+    border-radius: 2px;
+  }
+
+  & .MuiTab-root {
+    color: var(--grey);
+    font-weight: 600;
+    font-size: 1.1rem;
+    font-family: "Inter", sans-serif;
+    text-transform: capitalize;
+  }
+
+  & .Mui-selected {
+    color: var(--white) !important;
+  }
+
+  /* Center the tabs */
+  & .MuiTabs-flexContainer {
+    justify-content: center;
+  }
+`;
+
+const EmptyStateWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 50vh;
+  gap: 1rem;
+
+  & h1 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+`;
 
 const GridFlex = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1.5rem;
-
-  @media only screen and (max-width: 600px) {
-    margin-top: 1rem;
-  }
+  gap: 2rem;
+  margin: 2rem 1rem;
 `;
 
 const ListFlexTable = styled.table`
-  width: 90%;
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
+  width: 95%;
+  margin: 2rem auto;
+  border-collapse: separate;
+  border-spacing: 0 1rem; /* Spacing between rows */
 
-  @media only screen and (max-width: 600px) {
-    width: 100%;
+  @media only screen and (max-width: 800px) {
+    width: 95%; /* Was 100% in CSS but 95% looks better with margin */
   }
 `;
 
 const StyledTabPanel = styled(TabPanel)`
-  @media only screen and (max-width: 600px) {
-    padding: 0.2rem !important;
-  }
+  padding: 0;
 `;
 
 export default function TabsComponent({
@@ -49,65 +90,38 @@ export default function TabsComponent({
   isWatchlistPage,
   setSearch,
 }: TabsComponentProps) {
-  const [tabValue, setTabValue] = useState("grid");
+  const [value, setValue] = useState("grid");
 
   const handleChange = (event: React.SyntheticEvent, newValue: string) => {
-    setTabValue(newValue);
-  };
-
-  const theme = createTheme({
-    palette: {
-      primary: {
-        main: "#865DFF",
-      },
-    },
-  });
-
-  const style = {
-    color: "var(--white)",
-    fontSize: "1.2rem",
-    fontWeight: 600,
-    fontFamily: "Inter",
-    textTransform: "capitalize",
+    setValue(newValue);
   };
 
   return (
-    <ThemeProvider theme={theme}>
-      <TabContext value={tabValue}>
-        <div>
-          <TabList onChange={handleChange} variant="fullWidth">
-            <Tab label="Grid" value="grid" sx={style} />
-            <Tab label="List" value="list" sx={style} />
-          </TabList>
-        </div>
+    <TabsWrapper>
+      <TabContext value={value}>
+        <StyledTabList onChange={handleChange} variant="fullWidth">
+          <Tab label="Grid" value="grid" />
+          <Tab label="List" value="list" />
+        </StyledTabList>
         <StyledTabPanel value="grid">
           <GridFlex>
             {coins.length === 0 ? (
-              <div>
-                <h1
-                  style={{
-                    textAlign: "center",
-                    marginBottom: "2rem",
-                    color: "var(--red)",
-                  }}
-                >
-                  No Items Found
-                </h1>
+              <EmptyStateWrapper>
+                <h1>No Items Found</h1>
                 <div style={{ display: "flex", justifyContent: "center" }}>
                   <Button
                     text={"Clear Search"}
-                    onClick={() => {
-                      setSearch("");
-                    }}
+                    onClick={() => setSearch?.("")}
+                    outLined={false}
                   />
                 </div>
-              </div>
+              </EmptyStateWrapper>
             ) : (
-              coins?.map((coin, i) => (
+              coins.map((coin, i) => (
                 <Grid
                   coin={coin}
-                  key={i}
-                  delay={((i + 5) % 5) * 0.1}
+                  key={coin.id}
+                  delay={((i + 5) % 8) * 0.1}
                   isWatchlistPage={isWatchlistPage}
                 />
               ))
@@ -116,45 +130,38 @@ export default function TabsComponent({
         </StyledTabPanel>
         <StyledTabPanel value="list">
           <ListFlexTable>
-            {coins.length === 0 ? (
-              <div>
-                <h1
-                  style={{
-                    textAlign: "center",
-                    marginBottom: "2rem",
-                    color: "var(--red)",
-                  }}
-                >
-                  No Items Found
-                </h1>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    color: "var(--red)",
-                  }}
-                >
-                  <Button
-                    text={"Clear Search"}
-                    onClick={() => {
-                      setSearch("");
-                    }}
+            <tbody>
+              {coins.length === 0 ? (
+                <tr>
+                  <td colSpan={6}>
+                    <EmptyStateWrapper>
+                      <h1>No Items Found</h1>
+                      <div
+                        style={{ display: "flex", justifyContent: "center" }}
+                      >
+                        <Button
+                          text={"Clear Search"}
+                          onClick={() => setSearch?.("")}
+                          outLined={false}
+                        />
+                      </div>
+                    </EmptyStateWrapper>
+                  </td>
+                </tr>
+              ) : (
+                coins.map((coin, i) => (
+                  <List
+                    coin={coin}
+                    key={coin.id}
+                    delay={((i + 5) % 8) * 0.1}
+                    isWatchlistPage={isWatchlistPage}
                   />
-                </div>
-              </div>
-            ) : (
-              coins?.map((coin, i) => (
-                <List
-                  coin={coin}
-                  key={i}
-                  delay={(i % 10) * 0.1}
-                  isWatchlistPage={isWatchlistPage}
-                />
-              ))
-            )}
+                ))
+              )}
+            </tbody>
           </ListFlexTable>
         </StyledTabPanel>
       </TabContext>
-    </ThemeProvider>
+    </TabsWrapper>
   );
 }

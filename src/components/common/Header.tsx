@@ -3,6 +3,12 @@ import TemporaryDrawer from "./Drawer";
 import Buttton from "./Button";
 import { Link } from "react-router-dom";
 import styled from "@emotion/styled";
+import Search from "../dashboard/Search";
+
+interface HeaderProps {
+  search?: string;
+  onSearchChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+}
 
 const HeaderContainer = styled.div`
   display: flex;
@@ -62,18 +68,31 @@ const MobileDrawer = styled.div`
   }
 `;
 
-function Header() {
+const SearchWrapper = styled.div`
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  margin: 0 1rem;
+`;
+
+function Header({ search, onSearchChange }: HeaderProps) {
   return (
     <HeaderContainer>
-      <Logo>
-        CryptoTracker<span style={{ color: "var(--primary)" }}>.</span>
-      </Logo>
+      <Link to="/">
+        <Logo>
+          CryptoTracker<span style={{ color: "var(--primary)" }}>.</span>
+        </Logo>
+      </Link>
+
+      {onSearchChange && (
+        <SearchWrapper>
+          <Search search={search || ""} onSearchChange={onSearchChange} />
+        </SearchWrapper>
+      )}
+
       <Links>
         <Link to="/">
           <StyledLink>Home</StyledLink>
-        </Link>
-        <Link to="/compare">
-          <StyledLink>Compare</StyledLink>
         </Link>
         <Link to="/watchlist">
           <StyledLink>Watchlist</StyledLink>

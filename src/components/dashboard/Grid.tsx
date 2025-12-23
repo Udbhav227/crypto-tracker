@@ -18,33 +18,29 @@ interface GridProps {
 }
 
 const GridContainer = styled(motion.div)<{ isRed?: boolean }>`
-  width: 250px;
-  height: auto;
+  width: 300px;
   background-color: var(--darkgrey);
-  border-radius: 1rem;
+  border-radius: 1.5rem;
   padding: 2rem;
-  border: 2px solid var(--darkgrey);
+  border: 1px solid #333;
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
 
   &:hover {
     border-color: ${(props) => (props.isRed ? "var(--red)" : "var(--green)")};
-    transition: all 0.3s;
+    box-shadow: 0 0 20px -10px ${(props) => (props.isRed ? "var(--red)" : "var(--green)")};
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
   }
 `;
 
-const InfoFlex = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-`;
-
-const CoinInfoFlex = styled.div`
+const TopFlex = styled.div`
   display: flex;
   justify-content: flex-start;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 `;
 
 const CoinImage = styled.img`
@@ -57,134 +53,92 @@ const CoinImage = styled.img`
 const CoinNameFlex = styled.div`
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 0.25rem;
+  gap: 0.2rem;
 `;
 
 const CoinSymbol = styled.p`
   font-size: 1.2rem;
   color: var(--white);
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   margin: 0;
 `;
 
 const CoinName = styled.p`
-  font-size: 1rem;
+  font-size: 0.9rem;
   color: var(--grey);
   text-transform: capitalize;
   margin: 0;
+  font-weight: 500;
+`;
+
+const WatchlistIconBtn = styled.div`
+  margin-left: auto;
+`;
+
+const PriceChipContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
 `;
 
 const PriceChip = styled.div<{ isRed?: boolean }>`
-  min-width: 4rem;
-  text-align: center;
-  padding: 0.5rem 1rem;
+  padding: 0.4rem 1.2rem;
+  border-radius: 2rem;
   border: 2px solid ${(props) => (props.isRed ? "var(--red)" : "var(--green)")};
-  border-radius: 3rem;
-  font-weight: 600;
   color: ${(props) => (props.isRed ? "var(--red)" : "var(--green)")};
+  font-weight: 600;
+  font-size: 0.9rem;
 
   &:hover {
     background-color: ${(props) =>
       props.isRed ? "var(--red)" : "var(--green)"};
     color: var(--white);
-    transition: all 0.3s;
+    transition: all 0.2s;
   }
 `;
 
-const StyledTrendingUp = styled(TrendingUpRoundedIcon)`
-  padding: 0.5rem;
-  border: 2px solid var(--green);
-  border-radius: 3rem;
-  font-weight: 600;
-  color: var(--green);
-
-  &:hover {
-    background-color: var(--green);
-    color: var(--white);
-    transition: all 0.3s;
-  }
-`;
-
-const StyledTrendingDown = styled(TrendingDownRoundedIcon)`
-  padding: 0.5rem;
-  border: 2px solid var(--red);
-  border-radius: 3rem;
-  font-weight: 600;
-  color: var(--red);
-
-  &:hover {
-    background-color: var(--red);
-    color: var(--white);
-    transition: all 0.3s;
-  }
-`;
-
-const CoinPrice = styled.h1<{ isRed?: boolean }>`
-  font-size: 1.3rem;
-  font-weight: 600;
+const TrendIconWrapper = styled.div<{ isRed?: boolean }>`
+  padding: 0.4rem;
+  border-radius: 50%;
+  border: 2px solid ${(props) => (props.isRed ? "var(--red)" : "var(--green)")};
   color: ${(props) => (props.isRed ? "var(--red)" : "var(--green)")};
-  text-align: left;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &:hover {
+    background-color: ${(props) =>
+      props.isRed ? "var(--red)" : "var(--green)"};
+    color: var(--white);
+    transition: all 0.2s;
+  }
 `;
 
-const CoinStats = styled.p`
-  font-size: 1rem;
+const CoinPrice = styled.h2<{ isRed?: boolean }>`
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: ${(props) => (props.isRed ? "var(--red)" : "var(--green)")};
+  margin: 0 0 1rem 0;
+`;
+
+const SecondaryInfo = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+`;
+
+const InfoText = styled.p`
+  font-size: 0.85rem;
   color: var(--grey);
-  font-weight: 600;
-  text-align: left;
-`;
+  margin: 0;
+  font-weight: 500;
 
-const CoinVolume = styled.span`
-  color: var(
-    --grey
-  ); /* Inherits or specified? Original css said coin-total_volume didn't have specific style but span usually inherit. Checking css: .coin-total_volume has no rules on its own in Grid.css? Wait, checking global or other file? In Grid.css: .coin-total_volume wasn't explicitly defined, just used in HTML. Ah, "coin-total_volume" is used in List.css/Grid.css but Grid.css doesn't show it. Wait, lines 101, 108 in Grid.tsx use className="coin-total_volume". Grid.css has .coin-name-2 which wraps it. */
-`;
-
-const WatchlistIcon = styled(StarRoundedIcon)<{ isRed?: boolean }>`
-  padding: 0.5rem;
-  display: block;
-  color: ${(props) => (props.isRed ? "var(--red)" : "var(--green)")};
-  font-size: 2rem !important;
-  margin-left: auto;
-  border: 2px solid ${(props) => (props.isRed ? "var(--red)" : "var(--green)")};
-  border-radius: 3rem;
-  font-weight: 600;
-
-  &:hover {
-    background-color: ${(props) =>
-      props.isRed ? "var(--red) !important" : "var(--green)"};
+  & span {
     color: var(--white);
-    transition: all 0.3s;
-  }
-
-  @media only screen and (max-width: 800px) {
-    font-size: 1rem !important;
-    padding: 0.35rem;
-  }
-`;
-
-const WatchlistBorderIcon = styled(StarBorderRoundedIcon)<{ isRed?: boolean }>`
-  padding: 0.5rem;
-  display: block;
-  color: ${(props) => (props.isRed ? "var(--red)" : "var(--green)")};
-  font-size: 2rem !important;
-  margin-left: auto;
-  border: 2px solid ${(props) => (props.isRed ? "var(--red)" : "var(--green)")};
-  border-radius: 3rem;
-  font-weight: 600;
-
-  &:hover {
-    background-color: ${(props) =>
-      props.isRed ? "var(--red) !important" : "var(--green)"};
-    color: var(--white);
-    transition: all 0.3s;
-  }
-
-  @media only screen and (max-width: 800px) {
-    font-size: 1rem !important;
-    padding: 0.35rem;
+    font-weight: 600;
+    margin-left: 0.3rem;
   }
 `;
 
@@ -192,69 +146,75 @@ function Grid({ coin, delay, isWatchlistPage }: GridProps) {
   const [added, setAdded] = useState(hasBeenAdded(coin.id));
   const isRed = coin.price_change_percentage_24h < 0;
 
+  const handleWatchlist = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (added) {
+      removeFromWatchlist(coin.id);
+      setAdded(false);
+    } else {
+      addToWatchlist(coin.id);
+      setAdded(true);
+    }
+  };
+
   return (
     <Link to={`/coin/${coin.id}`}>
       <GridContainer
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
         transition={{ duration: 0.5, delay: delay }}
         isRed={isRed}
         style={{ display: isWatchlistPage && !added ? "none" : "block" }}
       >
-        <InfoFlex>
-          <CoinInfoFlex>
-            <CoinImage src={coin.image} alt="coin-logo" />
-            <CoinNameFlex>
-              <CoinSymbol>{coin.symbol}</CoinSymbol>
-              <CoinName>{coin.name}</CoinName>
-            </CoinNameFlex>
-          </CoinInfoFlex>
-          <IconButton
-            onClick={(e) => {
-              e.preventDefault();
-              if (added) {
-                removeFromWatchlist(coin.id);
-                setAdded(false);
-              } else {
-                addToWatchlist(coin.id);
-                setAdded(true);
-              }
-            }}
-          >
-            {added ? (
-              <WatchlistIcon isRed={isRed} />
-            ) : (
-              <WatchlistBorderIcon isRed={isRed} />
-            )}
-          </IconButton>
-        </InfoFlex>
+        <TopFlex>
+          <CoinImage src={coin.image} alt="coin-logo" />
+          <CoinNameFlex>
+            <CoinSymbol>{coin.symbol}</CoinSymbol>
+            <CoinName>{coin.name}</CoinName>
+          </CoinNameFlex>
+          <WatchlistIconBtn>
+            <IconButton onClick={handleWatchlist}>
+              {added ? (
+                <StarRoundedIcon
+                  sx={{
+                    color: isRed ? "var(--red)" : "var(--green)",
+                    fontSize: "2rem",
+                  }}
+                />
+              ) : (
+                <StarBorderRoundedIcon
+                  sx={{
+                    color: isRed ? "var(--red)" : "var(--green)",
+                    fontSize: "2rem",
+                  }}
+                />
+              )}
+            </IconButton>
+          </WatchlistIconBtn>
+        </TopFlex>
 
-        {coin.price_change_percentage_24h >= 0 ? (
-          <CoinInfoFlex>
-            <PriceChip>
-              {coin.price_change_percentage_24h.toFixed(2)}%
-            </PriceChip>
-            <StyledTrendingUp />
-          </CoinInfoFlex>
-        ) : (
-          <CoinInfoFlex>
-            <PriceChip isRed>
-              {coin.price_change_percentage_24h.toFixed(2)}%
-            </PriceChip>
-            <StyledTrendingDown />
-          </CoinInfoFlex>
-        )}
+        <PriceChipContainer>
+          <PriceChip isRed={isRed}>
+            {coin.price_change_percentage_24h.toFixed(2)}%
+          </PriceChip>
+          <TrendIconWrapper isRed={isRed}>
+            {isRed ? <TrendingDownRoundedIcon /> : <TrendingUpRoundedIcon />}
+          </TrendIconWrapper>
+        </PriceChipContainer>
+
         <CoinPrice isRed={isRed}>
           ${coin.current_price.toLocaleString()}
         </CoinPrice>
-        <CoinStats>
-          Total Volume:{" "}
-          <CoinVolume> ₹{coin.total_volume.toLocaleString()}</CoinVolume>
-        </CoinStats>
-        <CoinStats>
-          Market Cap:{" "}
-          <CoinVolume> ₹{coin.market_cap.toLocaleString()}</CoinVolume>
-        </CoinStats>
+
+        <SecondaryInfo>
+          <InfoText>
+            Total Volume:<span>{coin.total_volume.toLocaleString()}</span>
+          </InfoText>
+          <InfoText>
+            Market Cap:<span>{coin.market_cap.toLocaleString()}</span>
+          </InfoText>
+        </SecondaryInfo>
       </GridContainer>
     </Link>
   );

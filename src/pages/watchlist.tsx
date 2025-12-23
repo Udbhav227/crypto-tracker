@@ -4,7 +4,6 @@ import Loader from "../components/common/Loader";
 import Header from "../components/common/Header";
 import Button from "../components/common/Button";
 import TabsComponent from "../components/dashboard/Tabs";
-import Footer from "../components/common/Footer";
 
 function WatchlistPage() {
   const coinsStr = localStorage.getItem("watchlist");
@@ -56,7 +55,7 @@ function WatchlistPage() {
           )}
         </div>
       )}
-      <Footer />
+      <Header />
     </div>
   );
 }
